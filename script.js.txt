@@ -1,0 +1,62 @@
+
+// Move "No" button when clicked
+function moveNo() {
+  const noBtn = document.querySelector('.no');
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Floating hearts on tap
+document.addEventListener('click', function(e){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = e.pageX + 'px';
+  heart.style.top = e.pageY + 'px';
+  heart.style.fontSize = 16 + Math.random() * 20 + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000 + Math.random() * 2000);
+});
+
+// Confetti function
+function createConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.textContent = '🎊';
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = Math.random() * -50 + 'px';
+    confetti.style.fontSize = 12 + Math.random() * 24 + 'px';
+    confetti.style.opacity = Math.random();
+    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(confetti);
+
+    confetti.animate([
+      { transform: `translateY(0px) rotate(0deg)` },
+      { transform: `translateY(${window.innerHeight + 50}px) rotate(${360 + Math.random()*180}deg)` }
+    ], {
+      duration: 4000 + Math.random() * 2000,
+      iterations: 1,
+      easing: 'ease-in-out'
+    }).onfinish = () => confetti.remove();
+  }
+}
+
+// Yes button clicked
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="text-align:center; padding-top:100px;">
+      <h1 style="color:#e6005c;">YAY!! 💖</h1>
+      <p>You just made me the happiest person ever 🥹</p>
+      <h2>I love you the most ❤️</h2>
+    </div>
+  `;
+  createConfetti();
+}
+
+// Start music on first tap for iPhone
+document.addEventListener('click', function initMusic() {
+  const music = document.getElementById('bgMusic');
+  if (music) music.play();
+  document.removeEventListener('click', initMusic);
+});

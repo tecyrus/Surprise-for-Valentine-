@@ -1,0 +1,64 @@
+
+body {
+  background: linear-gradient(135deg, #ffccd5, #ffe6eb);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+h1 { color: #e6005c; }
+h2 { margin-top: 20px; }
+
+.buttons { margin-top: 25px; }
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin: 5px;
+  transition: transform 0.2s ease;
+}
+
+.yes { background: #ff4d79; color: white; }
+.no { background: #ddd; }
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-400px) scale(0.5); opacity: 0; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.confetti {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
